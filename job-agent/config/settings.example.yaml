@@ -1,0 +1,38 @@
+# 복사해서 사용: cp config/settings.example.yaml config/settings.yaml  (settings.yaml 은 git 에 올라가지 않음)
+
+search:
+  keywords: ["서비스기획", "PM"]     # 잡코리아 검색어 (키워드마다 검색)
+  max_pages_per_keyword: 2           # 키워드당 검색 결과 페이지 수
+  max_jobs_per_run: 30               # 1회 실행 시 상세 분석할 최대 공고 수 (AI 비용과 직결)
+
+filters:
+  exclude_title_keywords: []         # 공고 제목에 포함되면 바로 제외 (예: "영업", "디자이너")
+
+apply:
+  resume_title: ""                   # 잡코리아에 등록된 '지원에 사용할 이력서' 제목 (일부만 써도 됨)
+  max_apply_per_run: 3               # 1회 최대 지원 건수
+  min_score: 70                      # AI 적합도가 이 점수 미만이면 '보류'
+
+# 지원 금지 회사 (과거/현재 재직 회사 + 별도 금지). 비어 있으면 자동 지원이 시작되지 않습니다.
+# 영문명·약칭·이전 사명·브랜드명은 aliases 에 추가. 고객사/계열사는 제외하려면 별도 항목으로 등록.
+blocked_companies:
+  - name: 예시회사
+    aliases: [Example Corp, 예시]
+
+ai:
+  model: claude-opus-5-5
+  effort: medium                     # low | medium | high
+  max_posting_chars: 15000
+
+browser:
+  headless: false                    # true 면 브라우저 창을 띄우지 않음
+  delay_sec: [3, 6]                  # 페이지 이동 간 대기(초) - 과도한 요청 방지
+  executable_path: ""                # 보통 비워 둠
+
+jobkorea:
+  base_url: https://www.jobkorea.co.kr
+  search_path: /Search/?stext={kw}&tabType=recruit&Page_No={page}
+  detail_path: /Recruit/GI_Read/{gi_no}
+  # 잡코리아 [마이페이지 > 입사지원 현황] 페이지 주소. 자동 지원 모드에서 필수(중복 지원 방지).
+  # 로그인 후 해당 메뉴를 열고 주소창의 URL 을 그대로 붙여 넣으세요.
+  applied_list_path: ""

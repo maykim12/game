@@ -1,0 +1,8 @@
+# 개인 정보 / 세션 / 실행 결과는 절대 커밋하지 않음
+config/settings.yaml
+config/profile.md
+.env
+.session/
+data/
+__pycache__/
+.pytest_cache/
